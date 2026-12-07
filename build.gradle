@@ -23,6 +23,12 @@ base {
     archivesName = project.archives_base_name
 }
 
+jar {
+    manifest {
+        attributes('Multi-Release': 'true')
+    }
+}
+
 repositories {
     maven {
         url = "https://pkgs.dev.azure.com/djtheredstoner/DevAuth/_packaging/public/maven/v1"
@@ -211,3 +217,14 @@ publishing {
         // retrieving dependencies.
     }
 }
+
+tasks.register('restoreMetaInfVersions') {
+    doLast {
+        ant.jar(update: true, destfile: tasks.remapJar.archiveFile.get().asFile) {
+            fileset(dir: 'src/main/resources') {
+                include(name: 'META-INF/versions/**')
+            }
+        }
+    }
+}
+tasks.named('remapJar') { finalizedBy 'restoreMetaInfVersions' }
