@@ -1595,7 +1595,7 @@ public class ReplayServer extends IntegratedServer {
             Files.walkFileTree(temp, new SimpleFileVisitor<>() {
                 @Override
                 public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-                    if (file.getFileName().toString().equals("DistantHorizons.sqlite")) {
+                    if (file.getFileName().toString().equals("DistantHorizons.sqlite") || file.getParent().endsWith("serverconfig")) {
                         return FileVisitResult.CONTINUE;
                     }
                     if (!Files.isDirectory(file)) {
